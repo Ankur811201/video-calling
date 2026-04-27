@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Call Lobby</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f2f5; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        button { padding: 10px 20px; margin: 10px; cursor: pointer; border: none; border-radius: 5px; background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Video Call</h1>
+        <button onclick="createRoom()">Create Room</button>
+        <hr>
+        <input type="text" id="roomCode" placeholder="Enter 4-digit code" maxlength="4">
+        <button onclick="joinRoom()">Join Room</button>
+    </div>
+
+    <script>
+        function createRoom() {
+            // Generate a random 4-digit number
+            const code = Math.floor(1000 + Math.random() * 9000);
+            alert("Your Room Code is: " + code);
+            window.location.href = `/${code}`;
+        }
+
+        function joinRoom() {
+            const code = document.getElementById('roomCode').value;
+            if (code.length === 4) {
+                window.location.href = `/${code}`;
+            } else {
+                alert("Please enter a valid 4-digit code");
+            }
+        }
+    </script>
+</body>
+</html>
